@@ -1,0 +1,318 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark neon portfolio — near-black bg, pumpkin orange + electric blue */
+    --background: 0.07 0.005 260;
+    --foreground: 0.97 0.004 90;
+
+    --card: 0.1 0.008 260;
+    --card-foreground: 0.97 0.004 90;
+
+    --popover: 0.1 0.008 260;
+    --popover-foreground: 0.97 0.004 90;
+
+    /* Primary = pumpkin orange */
+    --primary: 0.72 0.2 50;
+    --primary-foreground: 0.07 0 0;
+
+    /* Secondary = electric blue */
+    --secondary: 0.65 0.22 220;
+    --secondary-foreground: 0.97 0.004 90;
+
+    --muted: 0.14 0.008 260;
+    --muted-foreground: 0.5 0.02 260;
+
+    --accent: 0.65 0.22 220;
+    --accent-foreground: 0.97 0.004 90;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.97 0.004 90;
+
+    --border: 0.18 0.01 260;
+    --input: 0.16 0.01 260;
+    --ring: 0.72 0.2 50;
+
+    --chart-1: 0.72 0.2 50;
+    --chart-2: 0.65 0.22 220;
+    --chart-3: 0.65 0.15 160;
+    --chart-4: 0.7 0.18 30;
+    --chart-5: 0.6 0.2 300;
+
+    --sidebar: 0.08 0.005 260;
+    --sidebar-foreground: 0.97 0.004 90;
+    --sidebar-primary: 0.72 0.2 50;
+    --sidebar-primary-foreground: 0.07 0 0;
+    --sidebar-accent: 0.14 0.008 260;
+    --sidebar-accent-foreground: 0.97 0.004 90;
+    --sidebar-border: 0.18 0.01 260;
+    --sidebar-ring: 0.72 0.2 50;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #0a0a0f;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-glow-orange {
+    color: #ff7518;
+    text-shadow: 0 0 10px rgba(255, 117, 24, 0.8), 0 0 30px
+      rgba(255, 117, 24, 0.4);
+  }
+
+  .text-glow-blue {
+    color: #00bfff;
+    text-shadow: 0 0 10px rgba(0, 191, 255, 0.8), 0 0 30px
+      rgba(0, 191, 255, 0.4);
+  }
+
+  .glow-orange {
+    box-shadow: 0 0 20px rgba(255, 117, 24, 0.5), 0 0 40px
+      rgba(255, 117, 24, 0.25), 0 0 80px rgba(255, 117, 24, 0.1);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.5), 0 0 40px
+      rgba(0, 191, 255, 0.25), 0 0 80px rgba(0, 191, 255, 0.1);
+  }
+
+  .border-glow-orange {
+    border: 1px solid rgba(255, 117, 24, 0.6);
+    box-shadow: 0 0 12px rgba(255, 117, 24, 0.3), inset 0 0 12px
+      rgba(255, 117, 24, 0.05);
+  }
+
+  .border-glow-blue {
+    border: 1px solid rgba(0, 191, 255, 0.6);
+    box-shadow: 0 0 12px rgba(0, 191, 255, 0.3), inset 0 0 12px
+      rgba(0, 191, 255, 0.05);
+  }
+
+  .hover-glow-orange {
+    transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s
+      ease;
+  }
+  .hover-glow-orange:hover {
+    box-shadow: 0 0 30px rgba(255, 117, 24, 0.6), 0 0 60px
+      rgba(255, 117, 24, 0.3);
+    border-color: rgba(255, 117, 24, 1);
+    transform: translateY(-4px);
+  }
+
+  .hover-glow-blue {
+    transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s
+      ease;
+  }
+  .hover-glow-blue:hover {
+    box-shadow: 0 0 30px rgba(0, 191, 255, 0.6), 0 0 60px rgba(0, 191, 255, 0.3);
+    border-color: rgba(0, 191, 255, 1);
+    transform: translateY(-4px);
+  }
+}
+
+/* Keyframe animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes subtitleCycle {
+  0%,
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  25%,
+  95% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlowOrange {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(255, 117, 24, 0.5), 0 0 30px
+      rgba(255, 117, 24, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 117, 24, 0.8), 0 0 50px
+      rgba(255, 117, 24, 0.4);
+  }
+}
+
+@keyframes pulseGlowBlue {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.5), 0 0 30px
+      rgba(0, 191, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.8), 0 0 50px rgba(0, 191, 255, 0.4);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes blobMove1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+@keyframes blobMove2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-40px, 20px) scale(1.08);
+  }
+  66% {
+    transform: translate(25px, -25px) scale(0.92);
+  }
+}
+
+@keyframes scanLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.8s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-orange {
+  animation: pulseGlowOrange 2.5s ease-in-out infinite;
+}
+
+.animate-pulse-blue {
+  animation: pulseGlowBlue 2.5s ease-in-out infinite;
+}
+
+.animate-reveal-up {
+  animation: revealUp 0.7s ease forwards;
+}
+
+.section-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.section-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays */
+.delay-100 {
+  animation-delay: 0.1s;
+}
+.delay-200 {
+  animation-delay: 0.2s;
+}
+.delay-300 {
+  animation-delay: 0.3s;
+}
+.delay-400 {
+  animation-delay: 0.4s;
+}
+.delay-500 {
+  animation-delay: 0.5s;
+}
+.delay-600 {
+  animation-delay: 0.6s;
+}
+.delay-700 {
+  animation-delay: 0.7s;
+}
+.delay-800 {
+  animation-delay: 0.8s;
+}
