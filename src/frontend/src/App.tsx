@@ -261,6 +261,14 @@ const services = [
   },
 ];
 
+// ─── Helper: is this a reel/short? ───────────────────────────────────────────
+function isReelOrShort(video: VideoItem): boolean {
+  return (
+    video.category === "Reels / Shorts Editing" ||
+    video.url.toLowerCase().includes("/shorts/")
+  );
+}
+
 // ─── Main App ─────────────────────────────────────────────────────────────────
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -282,6 +290,10 @@ export default function App() {
     activeCategory === "All"
       ? allVideos
       : allVideos.filter((v) => v.category === activeCategory);
+
+  // Determine if all displayed videos are reels/shorts (pure reels view)
+  const allReels =
+    displayedVideos.length > 0 && displayedVideos.every(isReelOrShort);
 
   return (
     <div
@@ -796,6 +808,70 @@ export default function App() {
         </p>
       </RevealSection>
 
+      {/* ── Stats Bar */}
+      <section
+        style={{
+          padding: "4rem 2rem",
+          maxWidth: "1200px",
+          margin: "0 auto",
+        }}
+      >
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: "1.5rem",
+          }}
+        >
+          {[
+            { num: "4+", label: "Years Experience", ocid: "stats.card.1" },
+            { num: "50+", label: "Projects Completed", ocid: "stats.card.2" },
+            { num: "Big", label: "Creators Worked With", ocid: "stats.card.3" },
+            { num: "100%", label: "Client Satisfaction", ocid: "stats.card.4" },
+          ].map(({ num, label, ocid }) => (
+            <div
+              key={label}
+              data-ocid={ocid}
+              style={{
+                background: "rgba(255,255,255,0.03)",
+                border: "1px solid rgba(255,117,24,0.3)",
+                borderRadius: "16px",
+                padding: "2rem 1.5rem",
+                textAlign: "center",
+                boxShadow:
+                  "0 0 24px rgba(255,117,24,0.12), inset 0 1px 0 rgba(255,255,255,0.05)",
+                backdropFilter: "blur(10px)",
+              }}
+            >
+              <div
+                style={{
+                  fontSize: "clamp(2.5rem, 6vw, 3.5rem)",
+                  fontWeight: 900,
+                  color: "#FF7518",
+                  textShadow: "0 0 20px rgba(255,117,24,0.7)",
+                  lineHeight: 1,
+                  marginBottom: "0.5rem",
+                  letterSpacing: "-0.02em",
+                }}
+              >
+                {num}
+              </div>
+              <div
+                style={{
+                  fontSize: "0.9rem",
+                  color: "rgba(255,255,255,0.6)",
+                  fontWeight: 500,
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                }}
+              >
+                {label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* ── Portfolio Section */}
       <RevealSection
         id="work"
@@ -899,11 +975,21 @@ export default function App() {
           </div>
         ) : (
           <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
-              gap: "2rem",
-            }}
+            style={
+              allReels
+                ? {
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "1.5rem",
+                    justifyContent: "center",
+                  }
+                : {
+                    display: "grid",
+                    gridTemplateColumns:
+                      "repeat(auto-fill, minmax(340px, 1fr))",
+                    gap: "2rem",
+                  }
+            }
           >
             {displayedVideos.map((video, i) => (
               <VideoCard key={video.url} video={video} index={i} />
@@ -963,6 +1049,328 @@ export default function App() {
         </div>
       </RevealSection>
 
+      {/* ── Tools Section */}
+      <RevealSection
+        style={{ padding: "7rem 2rem", maxWidth: "1200px", margin: "0 auto" }}
+      >
+        <div style={{ textAlign: "center", marginBottom: "4rem" }}>
+          <p
+            style={{
+              fontSize: "0.8rem",
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "#00BFFF",
+              textShadow: "0 0 10px rgba(0,191,255,0.6)",
+              marginBottom: "0.75rem",
+              fontWeight: 600,
+            }}
+          >
+            My Creative Arsenal
+          </p>
+          <h2
+            style={{
+              fontSize: "clamp(2rem, 5vw, 3.5rem)",
+              fontWeight: 700,
+              color: "white",
+              letterSpacing: "-0.02em",
+            }}
+          >
+            Tools I{" "}
+            <span
+              style={{
+                color: "#FF7518",
+                textShadow: "0 0 15px rgba(255,117,24,0.6)",
+              }}
+            >
+              Use
+            </span>
+          </h2>
+        </div>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
+            gap: "1.5rem",
+          }}
+        >
+          {[
+            {
+              abbr: "Pr",
+              name: "Adobe Premiere Pro",
+              color: "#9999FF",
+              ocid: "tools.item.1",
+            },
+            {
+              abbr: "Da",
+              name: "DaVinci Resolve",
+              color: "#FF6B35",
+              ocid: "tools.item.2",
+            },
+            {
+              abbr: "Ae",
+              name: "Adobe After Effects",
+              color: "#D291FF",
+              ocid: "tools.item.3",
+            },
+            {
+              abbr: "Ps",
+              name: "Adobe Photoshop",
+              color: "#31A8FF",
+              ocid: "tools.item.4",
+            },
+            {
+              abbr: "Cc",
+              name: "CapCut",
+              color: "#00C8FF",
+              ocid: "tools.item.5",
+            },
+            {
+              abbr: "VN",
+              name: "VN Editor",
+              color: "#FF4B4B",
+              ocid: "tools.item.6",
+            },
+          ].map(({ abbr, name, color, ocid }) => (
+            <div
+              key={name}
+              data-ocid={ocid}
+              style={{
+                background: "rgba(255,255,255,0.03)",
+                border: `1px solid ${color}44`,
+                borderRadius: "16px",
+                padding: "1.75rem 1rem",
+                textAlign: "center",
+                boxShadow: `0 0 20px ${color}22`,
+                backdropFilter: "blur(10px)",
+                transition: "transform 0.2s, box-shadow 0.2s",
+                cursor: "default",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLDivElement).style.transform =
+                  "translateY(-4px)";
+                (e.currentTarget as HTMLDivElement).style.boxShadow =
+                  `0 0 32px ${color}55`;
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLDivElement).style.transform =
+                  "translateY(0)";
+                (e.currentTarget as HTMLDivElement).style.boxShadow =
+                  `0 0 20px ${color}22`;
+              }}
+            >
+              <div
+                style={{
+                  width: "56px",
+                  height: "56px",
+                  borderRadius: "14px",
+                  background: `${color}22`,
+                  border: `2px solid ${color}66`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  margin: "0 auto 1rem",
+                  fontSize: "1.2rem",
+                  fontWeight: 900,
+                  color: color,
+                  textShadow: `0 0 10px ${color}`,
+                  letterSpacing: "-0.02em",
+                }}
+              >
+                {abbr}
+              </div>
+              <div
+                style={{
+                  fontSize: "0.82rem",
+                  color: "rgba(255,255,255,0.75)",
+                  fontWeight: 600,
+                  lineHeight: 1.3,
+                }}
+              >
+                {name}
+              </div>
+            </div>
+          ))}
+        </div>
+      </RevealSection>
+
+      {/* ── Reviews Section */}
+      <RevealSection
+        style={{ padding: "7rem 2rem", maxWidth: "1200px", margin: "0 auto" }}
+      >
+        <div style={{ textAlign: "center", marginBottom: "4rem" }}>
+          <p
+            style={{
+              fontSize: "0.8rem",
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "#FF7518",
+              textShadow: "0 0 10px rgba(255,117,24,0.6)",
+              marginBottom: "0.75rem",
+              fontWeight: 600,
+            }}
+          >
+            Client Reviews
+          </p>
+          <h2
+            style={{
+              fontSize: "clamp(2rem, 5vw, 3.5rem)",
+              fontWeight: 700,
+              color: "white",
+              letterSpacing: "-0.02em",
+            }}
+          >
+            What Creators{" "}
+            <span
+              style={{
+                color: "#00BFFF",
+                textShadow: "0 0 15px rgba(0,191,255,0.6)",
+              }}
+            >
+              Say
+            </span>
+          </h2>
+        </div>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+            gap: "2rem",
+          }}
+        >
+          {[
+            {
+              name: "Aryan Mishra",
+              handle: "@aryanvlogs",
+              platform: "YouTube Creator",
+              review:
+                "Bhai tera editing kamaal ka hai! Mera channel grow karne mein Kush ka bahut bada haath hai. Cinematic transitions aur color grading top-notch hai.",
+              ocid: "reviews.item.1",
+            },
+            {
+              name: "Sneha Kapoor",
+              handle: "@sneha.creates",
+              platform: "Instagram Influencer",
+              review:
+                "My reels went viral after Kush edited them! He understands the vibe perfectly and delivers super fast. Highly recommended for any content creator.",
+              ocid: "reviews.item.2",
+            },
+            {
+              name: "RahulTech",
+              handle: "@rahultechofficial",
+              platform: "Tech YouTuber",
+              review:
+                "I've worked with many editors but Kush is on another level. His attention to detail and understanding of YouTube SEO thumbnails is exceptional.",
+              ocid: "reviews.item.3",
+            },
+            {
+              name: "Priya Nair",
+              handle: "@priyanair.ig",
+              platform: "Brand Collaborator",
+              review:
+                "Worked with Kush for our brand campaign. He delivered 10 reels in 3 days, all perfectly on-brand. Will definitely hire again for future projects!",
+              ocid: "reviews.item.4",
+            },
+            {
+              name: "Vikram Rao",
+              handle: "@vikram_gaming",
+              platform: "Gaming Content Creator",
+              review:
+                "My gaming channel grew from 5K to 50K in 6 months after Kush started editing my videos. The energy and cuts he adds to my content is insane!",
+              ocid: "reviews.item.5",
+            },
+          ].map(({ name, handle, platform, review, ocid }) => (
+            <div
+              key={name}
+              data-ocid={ocid}
+              style={{
+                background: "rgba(255,255,255,0.04)",
+                border: "1px solid rgba(0,191,255,0.2)",
+                borderRadius: "20px",
+                padding: "2rem",
+                backdropFilter: "blur(16px)",
+                boxShadow:
+                  "0 0 30px rgba(0,191,255,0.08), inset 0 1px 0 rgba(255,255,255,0.06)",
+                position: "relative",
+                overflow: "hidden",
+              }}
+            >
+              <div
+                style={{
+                  position: "absolute",
+                  top: "1.25rem",
+                  right: "1.5rem",
+                  fontSize: "4rem",
+                  color: "rgba(0,191,255,0.08)",
+                  lineHeight: 1,
+                  fontFamily: "serif",
+                  pointerEvents: "none",
+                  userSelect: "none",
+                }}
+              >
+                "
+              </div>
+              <div
+                style={{ display: "flex", gap: "4px", marginBottom: "1.25rem" }}
+              >
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <span
+                    key={s}
+                    style={{
+                      color: "#FF7518",
+                      textShadow: "0 0 8px rgba(255,117,24,0.7)",
+                      fontSize: "1.1rem",
+                    }}
+                  >
+                    ★
+                  </span>
+                ))}
+              </div>
+              <p
+                style={{
+                  color: "rgba(255,255,255,0.65)",
+                  fontSize: "0.95rem",
+                  lineHeight: 1.7,
+                  marginBottom: "1.5rem",
+                  fontStyle: "italic",
+                }}
+              >
+                "{review}"
+              </p>
+              <div>
+                <div
+                  style={{
+                    color: "white",
+                    fontWeight: 700,
+                    fontSize: "1rem",
+                    marginBottom: "2px",
+                  }}
+                >
+                  {name}
+                </div>
+                <div
+                  style={{
+                    color: "#00BFFF",
+                    fontSize: "0.8rem",
+                    textShadow: "0 0 8px rgba(0,191,255,0.5)",
+                  }}
+                >
+                  {handle}
+                </div>
+                <div
+                  style={{
+                    color: "rgba(255,255,255,0.35)",
+                    fontSize: "0.75rem",
+                    marginTop: "2px",
+                  }}
+                >
+                  {platform}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </RevealSection>
+
       {/* ── Contact Section */}
       <RevealSection
         id="contact"
@@ -1012,8 +1420,7 @@ export default function App() {
             fontSize: "1rem",
           }}
         >
-          Available for freelance projects · Fast turnaround · Quality
-          guaranteed
+          Ready to take your content to the next level? Let's collaborate!
         </p>
         <div
           style={{
@@ -1025,7 +1432,7 @@ export default function App() {
           <ContactCard
             icon={<MessageCircle size={28} />}
             label="WhatsApp"
-            value="+91 9394133662"
+            value="Chat on WhatsApp"
             href="https://wa.me/919394133662"
             color="orange"
             ocid="contact.primary_button"
@@ -1211,7 +1618,208 @@ function VideoCard({ video, index }: { video: VideoItem; index: number }) {
   const accent = isOrange ? "#FF7518" : "#00BFFF";
   const accentRgba = isOrange ? "255,117,24" : "0,191,255";
   const isYouTube = video.embedUrl.includes("youtube.com/embed");
+  const isReel = isReelOrShort(video);
 
+  if (isReel) {
+    // ── Instagram Reels / YouTube Shorts vertical card
+    return (
+      <div
+        data-ocid={`portfolio.item.${index + 1}`}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        style={{
+          width: "260px",
+          flexShrink: 0,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          transition: "transform 0.3s ease",
+          transform: hovered ? "translateY(-6px)" : "translateY(0)",
+        }}
+      >
+        {/* Phone frame bezel */}
+        <div
+          style={{
+            width: "260px",
+            borderRadius: "24px",
+            background: "#0a0a0f",
+            border: `2px solid rgba(${accentRgba},${hovered ? 0.9 : 0.35})`,
+            boxShadow: hovered
+              ? `0 0 35px rgba(${accentRgba},0.55), 0 0 70px rgba(${accentRgba},0.2), inset 0 0 0 3px rgba(${accentRgba},0.08)`
+              : `0 0 12px rgba(${accentRgba},0.12), inset 0 0 0 3px rgba(0,0,0,0.4)`,
+            overflow: "hidden",
+            position: "relative",
+            transition: "box-shadow 0.3s ease, border-color 0.3s ease",
+          }}
+        >
+          {/* Top notch / speaker bar */}
+          <div
+            style={{
+              height: "10px",
+              background: "#080810",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <div
+              style={{
+                width: "48px",
+                height: "4px",
+                borderRadius: "2px",
+                background: "rgba(255,255,255,0.08)",
+              }}
+            />
+          </div>
+
+          {/* 9:16 video area */}
+          <div
+            style={{
+              position: "relative",
+              width: "100%",
+              paddingBottom: "177.78%", // 9:16 ratio
+              background: "#080810",
+              overflow: "hidden",
+            }}
+          >
+            {isYouTube ? (
+              <iframe
+                src={video.embedUrl}
+                title={video.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                style={{
+                  position: "absolute",
+                  top: "50%",
+                  left: "50%",
+                  // Scale up iframe so the vertical content fills the 9:16 container
+                  // YouTube Shorts are 9:16 natively, so we scale to fill
+                  width: "100%",
+                  height: "100%",
+                  transform: "translate(-50%, -50%)",
+                  border: "none",
+                  objectFit: "cover",
+                }}
+              />
+            ) : (
+              <a
+                href={video.url}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  width: "100%",
+                  height: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "#080810",
+                  textDecoration: "none",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "0.75rem",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: "56px",
+                      height: "56px",
+                      borderRadius: "50%",
+                      background: `rgba(${accentRgba},0.15)`,
+                      border: `2px solid ${accent}`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: accent,
+                      boxShadow: `0 0 20px rgba(${accentRgba},0.5)`,
+                    }}
+                  >
+                    <Play size={22} fill={accent} />
+                  </div>
+                  <span
+                    style={{
+                      color: "rgba(255,255,255,0.5)",
+                      fontSize: "0.7rem",
+                      letterSpacing: "0.05em",
+                      textAlign: "center",
+                      padding: "0 1rem",
+                    }}
+                  >
+                    Tap to watch
+                  </span>
+                </div>
+              </a>
+            )}
+          </div>
+
+          {/* Bottom home bar */}
+          <div
+            style={{
+              height: "16px",
+              background: "#080810",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <div
+              style={{
+                width: "72px",
+                height: "4px",
+                borderRadius: "2px",
+                background: "rgba(255,255,255,0.12)",
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Label below card */}
+        <div
+          style={{
+            marginTop: "0.75rem",
+            textAlign: "center",
+            width: "100%",
+          }}
+        >
+          <h3
+            style={{
+              fontWeight: 700,
+              fontSize: "0.85rem",
+              color: "white",
+              marginBottom: "0.2rem",
+            }}
+          >
+            {video.title}
+          </h3>
+          <span
+            style={{
+              display: "inline-block",
+              padding: "0.15rem 0.6rem",
+              borderRadius: "100px",
+              fontSize: "0.65rem",
+              fontWeight: 600,
+              letterSpacing: "0.05em",
+              textTransform: "uppercase",
+              background: `rgba(${accentRgba},0.1)`,
+              color: accent,
+              border: `1px solid rgba(${accentRgba},0.3)`,
+            }}
+          >
+            {video.platform} Short
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Standard 16:9 landscape card
   return (
     <div
       data-ocid={`portfolio.item.${index + 1}`}
